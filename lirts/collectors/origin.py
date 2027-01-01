@@ -223,7 +223,8 @@ class OriginResolver:
         try:
             proc = psutil.Process(pid)
             with contextlib.suppress(psutil.Error):
-                origin.tty = proc.terminal().removeprefix("/dev/") if proc.terminal() else None
+                tty = proc.terminal()
+                origin.tty = tty.removeprefix("/dev/") if tty else None
             chain = proc.parents()
         except psutil.Error:
             return origin
@@ -238,9 +239,8 @@ class OriginResolver:
                 origin.shell_pid = parent.pid
                 if origin.tty is None:
                     with contextlib.suppress(psutil.Error):
-                        origin.tty = (
-                            parent.terminal().removeprefix("/dev/") if parent.terminal() else None
-                        )
+                        tty = parent.terminal()
+                        origin.tty = tty.removeprefix("/dev/") if tty else None
                 continue
             terminal = _terminal_name(name)
             if not terminal:
