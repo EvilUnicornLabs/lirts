@@ -42,7 +42,7 @@ All screenshots come from `lirts --demo`, a synthetic machine, so nothing in the
 | When | To see and control what runs on the computer |
 | Where it runs | On your own computer. Nothing runs on our servers |
 
-**What a push, a merge and a tag start:** every push to `master` and every pull request only runs the checks. **A `v*` tag releases it:** to PyPI and to GitHub Releases. After that a person updates the [Homebrew formula](https://github.com/EvilUnicornLabs/homebrew-lirts) by hand. To go back, install an older version.
+**What a push, a merge and a tag start:** every pull request, and every push to `master` that changes more than documentation, only runs the checks. **A `v*` tag releases it:** to PyPI and to GitHub Releases. After that a person updates the [Homebrew formula](https://github.com/EvilUnicornLabs/homebrew-lirts) by hand. To go back, install an older version.
 
 **Run and test it yourself:** see [Development](#development).
 
