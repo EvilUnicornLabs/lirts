@@ -85,12 +85,13 @@ class SystemSampler:
         sent = recv = 0
         try:
             io = psutil.net_io_counters()
-            sent, recv = io.bytes_sent, io.bytes_recv
-            if self._last_io is not None:
-                dt = max(now - self._last_io[0], _MIN_SAMPLE_GAP)
-                up_bps = max(0.0, (io.bytes_sent - self._last_io[1]) / dt)
-                down_bps = max(0.0, (io.bytes_recv - self._last_io[2]) / dt)
-            self._last_io = (now, io.bytes_sent, io.bytes_recv)
+            if io is not None:  # None on a machine without network interfaces
+                sent, recv = io.bytes_sent, io.bytes_recv
+                if self._last_io is not None:
+                    dt = max(now - self._last_io[0], _MIN_SAMPLE_GAP)
+                    up_bps = max(0.0, (sent - self._last_io[1]) / dt)
+                    down_bps = max(0.0, (recv - self._last_io[2]) / dt)
+                self._last_io = (now, sent, recv)
         except (OSError, AttributeError):  # net counters are missing on some platforms
             log.debug("net_io_counters unavailable", exc_info=True)
         self._cpu.append(cpu)
