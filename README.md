@@ -34,6 +34,20 @@ who talks to whom, one wedge per project, remembered across runs.
 
 All screenshots come from `lirts --demo`, a synthetic machine, so nothing in them is real.
 
+## Who uses it and where
+
+| | |
+|---|---|
+| Who uses it | Developers and AI coding agents, on their own computer |
+| When | To see and control what runs on the computer |
+| Where it runs | On your own computer. Nothing runs on our servers |
+
+**What a push, a merge and a tag start:** every pull request, and every push to `master` that changes more than documentation, only runs the checks. **A `v*` tag releases it:** to PyPI and to GitHub Releases. After that a person updates the [Homebrew formula](https://github.com/EvilUnicornLabs/homebrew-lirts) by hand. To go back, install an older version.
+
+**Run and test it yourself:** see [Development](#development).
+
+**Looked after by:** Evil Unicorn.
+
 ## Why another tool?
 
 Every existing tool shows one slice of the picture:
